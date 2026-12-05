@@ -186,8 +186,8 @@ PlasmoidItem {
                 ctx.textAlign = "center";
                 if (xAt(mid) - leftPad > 80)
                     ctx.fillText(root.timeLabel(data[mid].t), xAt(mid), plotH + topPad + 6);
-                ctx.textAlign = "right";
-                ctx.fillText(root.timeLabel(data[last].t), width, plotH + topPad + 6);
+                ctx.textAlign = "center";
+                ctx.fillText(root.timeLabel(data[last].t), Math.min(xAt(last), width - 30), plotH + topPad + 6);
             }
         }
     }
