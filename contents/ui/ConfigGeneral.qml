@@ -31,12 +31,12 @@ Kirigami.FormLayout {
             border.color: "#888888"
         }
         onClicked: colorDialog.open()
-    }
 
-    QtDialogs.ColorDialog {
-        id: colorDialog
-        title: i18n("Choose text color")
-        selectedColor: cfg_textColor || "#ffffff"
-        onAccepted: cfg_textColor = hexOf(selectedColor)
+        QtDialogs.ColorDialog {
+            id: colorDialog
+            title: i18n("Choose text color")
+            selectedColor: cfg_textColor || "#ffffff"
+            onAccepted: cfg_textColor = hexOf(selectedColor)
+        }
     }
 }
