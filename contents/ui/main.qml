@@ -87,14 +87,14 @@ PlasmoidItem {
                 text: i18n("<font color='#4f5bff'>■</font> Fan RPM: %1 RPM", root.currentRpm)
                 textFormat: Text.RichText
                 color: root.transparent ? "#ffffff" : "#dddddd"
-                style: root.transparent ? Text.Outline : Text.Normal
+                style: root.transparent ? Text.Raised : Text.Normal
                 styleColor: "#000000"
             }
             PlasmaComponents.Label {
                 text: i18n("<font color='#4caf50'>■</font> Fan: %1%", root.currentPercent)
                 textFormat: Text.RichText
                 color: root.transparent ? "#ffffff" : "#dddddd"
-                style: root.transparent ? Text.Outline : Text.Normal
+                style: root.transparent ? Text.Raised : Text.Normal
                 styleColor: "#000000"
             }
         }
@@ -116,12 +116,12 @@ PlasmoidItem {
             onPaint: {
                 const ctx = getContext("2d");
                 ctx.reset();
-                ctx.font = Math.round(legendLabel.font.pixelSize) + "px \"" + legendLabel.font.family + "\"";
+                ctx.font = "bold " + Math.round(legendLabel.font.pixelSize) + "px \"" + legendLabel.font.family + "\"";
                 ctx.textBaseline = "middle";
                 ctx.fillStyle = root.transparent ? "#ffffff" : "#dddddd";
                 if (root.transparent) {
-                    ctx.shadowColor = "rgba(0,0,0,0.9)";
-                    ctx.shadowBlur = 3;
+                    ctx.shadowColor = "#000000";
+                    ctx.shadowBlur = 2;
                 }
 
                 const plotW = width - leftPad;
