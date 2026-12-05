@@ -24,9 +24,9 @@ Kirigami.FormLayout {
     QQC2.Button {
         id: colorButton
         Kirigami.FormData.label: i18n("Text color:")
-        text: cfg_textColor
+        text: cfg_textColor || "#ffffff"
         background: Rectangle {
-            color: cfg_textColor
+            color: cfg_textColor || "#ffffff"
             radius: 3
             border.color: "#888888"
         }
@@ -36,7 +36,7 @@ Kirigami.FormLayout {
     QtDialogs.ColorDialog {
         id: colorDialog
         title: i18n("Choose text color")
-        selectedColor: cfg_textColor
+        selectedColor: cfg_textColor || "#ffffff"
         onAccepted: cfg_textColor = hexOf(selectedColor)
     }
 }
