@@ -25,12 +25,6 @@ PlasmoidItem {
             graphItem.requestPaint();
     }
 
-    function timeLabel(ms) {
-        const d = new Date(ms);
-        const p = n => (n < 10 ? "0" : "") + n;
-        return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
-    }
-
     preferredRepresentation: fullRepresentation
 
     Plasma5Support.DataSource {
@@ -89,6 +83,7 @@ PlasmoidItem {
             spacing: 2
 
             PlasmaComponents.Label {
+                id: legendLabel
                 text: i18n("<font color='#4f5bff'>■</font> Fan RPM: %1 RPM", root.currentRpm)
                 textFormat: Text.RichText
                 color: root.transparent ? "#ffffff" : "#dddddd"
@@ -121,7 +116,7 @@ PlasmoidItem {
             onPaint: {
                 const ctx = getContext("2d");
                 ctx.reset();
-                ctx.font = "11px sans-serif";
+                ctx.font = Math.round(legendLabel.font.pixelSize) + "px \"" + legendLabel.font.family + "\"";
                 ctx.textBaseline = "middle";
                 ctx.fillStyle = root.transparent ? "#ffffff" : "#dddddd";
                 if (root.transparent) {
@@ -157,7 +152,8 @@ PlasmoidItem {
                 if (data.length < 2)
                     return;
 
-                const xAt = i => leftPad + plotW * i / (root.maxPoints - 1);
+                const colStep = plotW / (root.maxPoints - 1);
+                const xAt = i => width - (data.length - 1 - i) * colStep;
 
                 function drawLine(key, color) {
                     ctx.strokeStyle = color;
@@ -175,19 +171,6 @@ PlasmoidItem {
 
                 drawLine("percent", "#4caf50");
                 drawLine("rpm", "#4f5bff");
-
-                // Time labels along the bottom: start, middle (when there's room), latest
-                ctx.fillStyle = root.transparent ? "#ffffff" : "#dddddd";
-                ctx.textBaseline = "top";
-                const last = data.length - 1;
-                const mid = Math.floor(last / 2);
-                ctx.textAlign = "left";
-                ctx.fillText(root.timeLabel(data[0].t), 12, plotH + topPad + 6);
-                ctx.textAlign = "center";
-                if (xAt(mid) - leftPad > 80)
-                    ctx.fillText(root.timeLabel(data[mid].t), xAt(mid), plotH + topPad + 6);
-                ctx.textAlign = "center";
-                ctx.fillText(root.timeLabel(data[last].t), Math.min(xAt(last), width - 30), plotH + topPad + 6);
             }
         }
     }
