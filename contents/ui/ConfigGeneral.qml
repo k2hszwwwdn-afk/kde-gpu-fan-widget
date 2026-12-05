@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
-import QtQuick.Dialogs as QtDialogs
+import org.kde.kquickcontrols as KQuickControls
 
 Kirigami.FormLayout {
     property alias cfg_transparentBackground: transparentCheck.checked
@@ -21,22 +21,10 @@ Kirigami.FormLayout {
         text: i18n("Transparent background")
     }
 
-    QQC2.Button {
-        id: colorButton
+    KQuickControls.ColorButton {
         Kirigami.FormData.label: i18n("Text color:")
-        text: cfg_textColor || "#ffffff"
-        background: Rectangle {
-            color: cfg_textColor || "#ffffff"
-            radius: 3
-            border.color: "#888888"
-        }
-        onClicked: colorDialog.open()
-
-        QtDialogs.ColorDialog {
-            id: colorDialog
-            title: i18n("Choose text color")
-            selectedColor: cfg_textColor || "#ffffff"
-            onAccepted: cfg_textColor = hexOf(selectedColor)
-        }
+        showAlphaChannel: false
+        color: cfg_textColor || "#ffffff"
+        onColorChanged: cfg_textColor = hexOf(color)
     }
 }
